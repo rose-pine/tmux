@@ -131,6 +131,15 @@ main() {
     set display-panes-active-colour "${thm_text}"
     set display-panes-colour "${thm_gold}"
 
+    # Popups, menus and tree mode. Since tmux 3.8 these default to a grey
+    # background that does not match the theme.
+    setw popup-style "fg=$thm_text,bg=$thm_base"
+    setw popup-border-style "fg=$thm_hl_high,bg=$thm_base"
+    setw menu-style "fg=$thm_text,bg=$thm_base"
+    setw menu-border-style "fg=$thm_hl_high,bg=$thm_base"
+    setw tree-mode-border-style "fg=$thm_hl_high,bg=$thm_base"
+    setw display-panes-border-style "fg=$thm_hl_high,bg=$thm_base"
+
     # Windows
     setw window-status-style "fg=${thm_iris},bg=${thm_base}"
     setw window-status-activity-style "fg=${thm_base},bg=${thm_rose}"
