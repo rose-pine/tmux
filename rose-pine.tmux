@@ -117,6 +117,22 @@ main() {
     set status-left-length "200"
     set status-right-length "200"
 
+    # Since tmux 3.8 built-in UI (tree mode, copy mode, etc.) uses theme
+    # colours such as themegreen. Map them to the palette for both themes.
+    local theme_mode
+    for theme_mode in dark light; do
+        set "$theme_mode-theme-black" "$thm_base"
+        set "$theme_mode-theme-white" "$thm_text"
+        set "$theme_mode-theme-light-grey" "$thm_subtle"
+        set "$theme_mode-theme-dark-grey" "$thm_overlay"
+        set "$theme_mode-theme-red" "$thm_love"
+        set "$theme_mode-theme-green" "$thm_pine"
+        set "$theme_mode-theme-yellow" "$thm_gold"
+        set "$theme_mode-theme-blue" "$thm_foam"
+        set "$theme_mode-theme-cyan" "$thm_rose"
+        set "$theme_mode-theme-magenta" "$thm_iris"
+    done
+
 
     # Messages / command prompt. Since tmux 3.7 these draw as an overlay that
     # only fills the width they occupy unless the style sets `fill=`, so without
@@ -130,6 +146,15 @@ main() {
     set pane-active-border-style "fg=$thm_gold"
     set display-panes-active-colour "${thm_text}"
     set display-panes-colour "${thm_gold}"
+
+    # Popups, menus and tree mode. Since tmux 3.8 these default to a grey
+    # background that does not match the theme.
+    setw popup-style "fg=$thm_text,bg=$thm_base"
+    setw popup-border-style "fg=$thm_hl_high,bg=$thm_base"
+    setw menu-style "fg=$thm_text,bg=$thm_base"
+    setw menu-border-style "fg=$thm_hl_high,bg=$thm_base"
+    setw tree-mode-border-style "fg=$thm_hl_high,bg=$thm_base"
+    setw display-panes-border-style "fg=$thm_hl_high,bg=$thm_base"
 
     # Windows
     setw window-status-style "fg=${thm_iris},bg=${thm_base}"
